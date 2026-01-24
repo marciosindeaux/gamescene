@@ -3,9 +3,6 @@
         <a class="layout-topbar-logo mr-2" [routerLink]="mainRoute">
             <app-icon width="45" height="45" />
         </a>
-        <p-button icon="pi pi-plus" class="mr-2" text severity="secondary" />
-        <p-button icon="pi pi-print" class="mr-2" text severity="secondary" />
-        <p-button icon="pi pi-upload" text severity="secondary" />
     </ng-template>
     <ng-template #center>
         <p-iconfield iconPosition="left">
@@ -14,6 +11,8 @@
         </p-iconfield>
     </ng-template>
     <ng-template #end>
-        <p-splitbutton label="Save" />
+        <p-button icon="pi pi-plus" class="mr-2" text severity="secondary" />
+        <p-button icon="pi pi-print" class="mr-2" text severity="secondary" />
+        <p-button icon="pi pi-upload" text severity="secondary" />
     </ng-template>
 </p-toolbar>
