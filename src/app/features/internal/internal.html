@@ -1,7 +1,9 @@
 <div class="layout-wrapper">
     <topbar></topbar>
     <div class="layout-main-container">
-        <div class="layout-main">Esta é a área interna do sistema.</div>
+        <p-card class="content-card-class" [header]="componentTitle">
+            <router-outlet (activate)="onActivate()"></router-outlet>
+        </p-card>
     </div>
     <div class="layout-mask animate-fadein"></div>
 </div>
