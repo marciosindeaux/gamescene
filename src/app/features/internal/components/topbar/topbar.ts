@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
@@ -19,12 +19,19 @@ import { InternalRoutes } from 'src/app/features/internal/internal.routes';
         ButtonModule,
         SplitButtonModule,
         InputTextModule,
-        RouterLink,
         AppIcon,
     ],
     templateUrl: './topbar.html',
     styleUrl: './topbar.css',
 })
 export class Topbar {
-    mainRoute = InternalRoutes[0].path;
+    @Output() uploadFileEvent: EventEmitter<void> = new EventEmitter();
+    @Output() sendToMainRouteEvent: EventEmitter<void> = new EventEmitter();
+    @Output() searchEvent: EventEmitter<string> = new EventEmitter();
+
+    search(event: any) {
+        if (event.target) {
+            this.searchEvent.emit(event.target.value);
+        }
+    }
 }

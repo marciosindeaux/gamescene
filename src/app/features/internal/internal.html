@@ -1,8 +1,19 @@
 <div class="layout-wrapper">
-    <topbar></topbar>
+    <topbar
+        (uploadFileEvent)="uploadCsvFile()"
+        (sendToMainRouteEvent)="routeToMainPage()"
+        (searchEvent)="searchContent($event)"
+    ></topbar>
     <div class="layout-main-container">
         <p-card class="content-card-class" [header]="componentTitle">
-            <router-outlet (activate)="onActivate()"></router-outlet>
+            <router-outlet (activate)="onUpdateRoute()"></router-outlet>
+            <div class="games-list">
+                @for (game of getFilteredGames(); track $index) {
+                    <div>{{ game.name }} - {{ game.plattaform }} - {{ game.releaseDate }}</div>
+                } @empty {
+                    <div>No games available</div>
+                }
+            </div>
         </p-card>
     </div>
     <div class="layout-mask animate-fadein"></div>

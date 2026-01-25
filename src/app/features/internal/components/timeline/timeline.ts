@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { TimelineModule } from 'primeng/timeline';
-import GamecsvController from 'src/app/controllers/spreadsheet/gamecsv.controller';
+import GamecsvController from '/src/app/controllers/spreadsheet/gametsv.controller';
 
 @Component({
     selector: 'app-timeline',
@@ -10,7 +10,7 @@ import GamecsvController from 'src/app/controllers/spreadsheet/gamecsv.controlle
 })
 export class Timeline {
     events: any[] = [];
-    constructor(private gameCsvController: GamecsvController) {
+    constructor() {
         this.events = [
             {
                 date: '2023-01',
@@ -24,6 +24,5 @@ export class Timeline {
             },
         ];
         debugger;
-        this.gameCsvController.getCSVData();
     }
 }
